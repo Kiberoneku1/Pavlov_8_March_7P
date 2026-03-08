@@ -1,0 +1,491 @@
+1.jpg<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта, мама Анна! 🌷</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fff5f7 0%, #ffe9f0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Декоративные цветы и сердечки на фоне */
+        .floating-items {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .float-item {
+            position: absolute;
+            opacity: 0.4;
+            animation: floatAround 20s infinite linear;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        /* Основная карточка */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 25px 50px -8px rgba(255, 120, 160, 0.3), 
+                        0 0 0 2px rgba(255, 220, 235, 0.7) inset;
+            max-width: 700px;
+            width: 100%;
+            padding: 30px 25px 25px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid #ffd9e6;
+            transition: all 0.3s ease;
+        }
+
+        /* Венок из цветов вверху */
+        .flower-wreath {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 2.2rem;
+            filter: drop-shadow(0 8px 12px #ffb6c190);
+        }
+
+        /* Главное поздравление */
+        .greeting {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .to-name {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(130deg, #d44e6c, #f28b9f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 10px #ffacc0;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .heart-line {
+            font-size: 2rem;
+            color: #ff95a8;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .message-box {
+            background: rgba(255, 240, 245, 0.7);
+            border-radius: 80px;
+            padding: 25px 30px;
+            margin: 20px 0;
+            border: 2px dashed #ffb3c6;
+            box-shadow: 0 5px 0 #ffc1d0;
+        }
+
+        .wish-text {
+            font-size: 1.7rem;
+            line-height: 1.4;
+            color: #8f4a5b;
+            font-weight: 500;
+            min-height: 5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .wish-text span {
+            background: #fff0f5;
+            padding: 5px 20px;
+            border-radius: 60px;
+            font-size: 1.9rem;
+            box-shadow: 0 3px 0 #ffb8c9;
+        }
+
+        /* Фотография Влада (квадратная, снизу) */
+        .photo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0 20px;
+        }
+
+        .photo-frame {
+            width: 140px;
+            height: 140px;
+            background: #ffe2ec;
+            border-radius: 30px;  /* Квадрат со скруглёнными углами */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 0 -3px #ffb6c1, 0 20px 20px -5px #ffa5b9;
+            border: 3px solid white;
+            transition: transform 0.2s;
+        }
+
+        .photo-placeholder {
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(145deg, #b0d3ff, #fbd3e9);
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: #a35b6e;
+            border: 2px solid white;
+        }
+
+        .photo-caption {
+            margin-top: 12px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            background: #ffe4ed;
+            padding: 5px 25px;
+            border-radius: 50px;
+            color: #b94b63;
+            box-shadow: 0 3px 0 #ffa7bc;
+            border: 1px solid #ffb7c9;
+        }
+
+        /* Кнопки выбора (мама, сестра, бабушка) */
+        .selector-panel {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0 20px;
+        }
+
+        .choice-btn {
+            background: #ffdee8;
+            border: 3px solid white;
+            padding: 16px 28px;
+            border-radius: 60px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #a13752;
+            box-shadow: 0 7px 0 #ff9bb0, 0 6px 15px #fbaac0;
+            cursor: pointer;
+            transition: all 0.07s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            line-height: 1;
+            flex: 0 1 auto;
+        }
+
+        .choice-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #ff9bb0, 0 6px 15px #fbaac0;
+        }
+
+        .choice-btn.active {
+            background: #ffb7cb;
+            color: white;
+            box-shadow: 0 7px 0 #d45d7a;
+        }
+
+        /* Кнопка запуска конфетти (она же основная) */
+        .celebrate-btn {
+            background: #f79bb4;
+            border: none;
+            padding: 22px 20px;
+            width: 100%;
+            border-radius: 120px;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 2px 0 #b94b63;
+            box-shadow: 0 12px 0 #b94b63, 0 8px 20px #ff889f;
+            cursor: pointer;
+            transition: 0.08s linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            letter-spacing: 2px;
+            border: 2px solid #ffe2ed;
+            margin-top: 15px;
+        }
+
+        .celebrate-btn:active {
+            transform: translateY(8px);
+            box-shadow: 0 4px 0 #b94b63, 0 8px 20px #ff889f;
+        }
+
+        /* Адаптация */
+        @media (max-width: 500px) {
+            .to-name { font-size: 2.2rem; }
+            .wish-text { font-size: 1.4rem; }
+            .choice-btn { padding: 12px 20px; font-size: 1.3rem; }
+            .celebrate-btn { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фоновые цветы и сердечки -->
+    <div class="floating-items">
+        <div class="float-item" style="top: 10%; left: 2%; font-size: 3rem;">🌷</div>
+        <div class="float-item" style="top: 70%; left: 90%; font-size: 3.5rem; animation-duration: 18s;">🌸</div>
+        <div class="float-item" style="top: 40%; left: 15%; font-size: 2.8rem; animation-duration: 25s;">❤️</div>
+        <div class="float-item" style="top: 80%; left: 10%; font-size: 3rem; animation-duration: 22s;">🌹</div>
+        <div class="float-item" style="top: 20%; left: 85%; font-size: 3rem; animation-duration: 19s;">💐</div>
+        <div class="float-item" style="top: 55%; left: 70%; font-size: 3rem; animation-duration: 30s;">🌺</div>
+    </div>
+
+    <div class="card">
+        <!-- Венок цветов сверху -->
+        <div class="flower-wreath">
+            <span>🌷</span> <span>🌼</span> <span>🌸</span> <span>❤️</span> <span>🌺</span> <span>🌻</span> <span>💮</span>
+        </div>
+
+        <!-- Шапка с именем -->
+        <div class="greeting">
+            <div class="to-name" id="recipientName">Мама Анна</div>
+            <div class="heart-line">❤️ ❤️ ❤️</div>
+        </div>
+
+        <!-- Текст поздравления (рандомный будет появляться здесь) -->
+        <div class="message-box">
+            <div class="wish-text" id="wishMessage">
+                <span>🌷</span> С 8 Марта! <span>🌷</span>
+            </div>
+        </div>
+
+        <!-- Фотография Влада (квадратная, снизу, с подписью) -->
+        <div class="photo-section">
+            <div class="photo-frame">
+                <div class="photo-placeholder">
+                    <img src="1.jpeg" alt="" width="100px">
+                    
+                </div>
+            </div>
+            <div class="photo-caption">
+                Влад 💙
+            </div>
+        </div>
+
+        <!-- Кнопки выбора: мама, сестра, бабушка -->
+        <div class="selector-panel">
+            <div class="choice-btn active" data-target="Мама Анна" data-group="mom">👩🏻 Мама Анна</div>
+            <div class="choice-btn" data-target="Сестра" data-group="sister">🧑🏻 Сестра</div>
+            <div class="choice-btn" data-target="Бабушка" data-group="granny">👵🏻 Бабушка</div>
+        </div>
+
+        <!-- Главная кнопка "Получить поздравление и конфетти" -->
+        <button class="celebrate-btn" id="surpriseBtn">
+            <span>✨</span> Поздравить и запустить конфетти! <span>✨</span>
+        </button>
+    </div>
+
+    <!-- Библиотека для конфетти (canvas) -->
+    <canvas id="confettiCanvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999;"></canvas>
+
+    <script>
+        (function() {
+            // --- НАСТРОЙКИ ПОЗДРАВЛЕНИЙ (база) ---
+            const wishesDB = {
+                // Для мамы Анны
+                mom: [
+                    "🌷 С 8 Марта, мамочка! Пусть каждый день будет таким же прекрасным, как ты!",
+                    "💐 Мамуля, здоровья, счастья и океан цветов! Спасибо, что ты есть!",
+                    "❤️ Самая лучшая мама на свете! Пусть сбудутся все твои мечты!",
+                    "🌺 Мама Анна, будь всегда такой же молодой и сияющей!",
+                    "🌸 С праздником, родная! Твоя улыбка — лучшее украшение этого дня!"
+                ],
+                // Для сестры
+                sister: [
+                    "🌷 Сестрёнка, будь самой счастливой и любимой! С 8 Марта!",
+                    "💄 С праздником, красавица! Новых побед, ярких эмоций и конфетти из удачи!",
+                    "🎀 Сестричка, здоровья тебе, вечной молодости и много радости!",
+                    "🌸 С 8 Марта! Пусть жизнь дарит только приятные сюрпризы!",
+                    "🌼 Будь всегда такой же замечательной, как сейчас! С праздником!"
+                ],
+                // Для бабушки
+                granny: [
+                    "🌷 Бабушка, с 8 Марта! Крепкого здоровья, тепла и заботы близких!",
+                    "☕ С праздником, наша родная! Пусть дни будут уютными и радостными!",
+                    "🍰 Бабуля, спасибо за мудрость и доброту! Будь счастлива!",
+                    "🌺 Здоровья, бодрости и цветов! Ты у нас самая лучшая!",
+                    "🌸 С женским днём! Пусть внуки радуют, а здоровье только крепнет!"
+                ]
+            };
+
+            // Элементы DOM
+            const recipientSpan = document.getElementById('recipientName');
+            const wishDiv = document.getElementById('wishMessage');
+            const choiceBtns = document.querySelectorAll('.choice-btn');
+            const surpriseBtn = document.getElementById('surpriseBtn');
+
+            // Состояние: текущая выбранная группа (mom, sister, granny) и имя
+            let currentGroup = 'mom';          // по умолчанию мама
+            let currentName = 'Мама Анна';
+
+            // Canvas для конфетти
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+            let animationId = null;
+
+            // Функция подгонять canvas под размер окна
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Класс частицы (конфетти — круглые)
+            class ConfettiParticle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height - height; // старт за верхней границей
+                    this.size = Math.random() * 12 + 6;       // круглые, от 6 до 18 пикс.
+                    this.speed = Math.random() * 9 + 4;
+                    this.color = `hsl(${Math.random() * 20 + 330}, 80%, 70%)`; // розовые/персиковые тона
+                }
+
+                update() {
+                    this.y += this.speed;
+                    if (this.y > height + 30) {
+                        this.y = -20;
+                        this.x = Math.random() * width;
+                    }
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size / 2, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    // добавим блик
+                    ctx.shadowColor = '#ffb6c1';
+                    ctx.shadowBlur = 10;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            // Запуск конфетти (создаём много частиц)
+            function startConfetti() {
+                // остановить предыдущую анимацию, если была
+                if (animationId) cancelAnimationFrame(animationId);
+                particles = [];
+                for (let i = 0; i < 110; i++) {
+                    particles.push(new ConfettiParticle());
+                }
+                function animate() {
+                    ctx.clearRect(0, 0, width, height);
+                    for (let p of particles) {
+                        p.update();
+                        p.draw();
+                    }
+                    animationId = requestAnimationFrame(animate);
+                }
+                animate();
+
+                // автоматически остановить через 4 секунды (чтобы не бесконечно)
+                setTimeout(() => {
+                    if (animationId) {
+                        cancelAnimationFrame(animationId);
+                        animationId = null;
+                        ctx.clearRect(0, 0, width, height);
+                    }
+                }, 4000);
+            }
+
+            // Функция получения случайного поздравления из текущей группы
+            function getRandomWish(group) {
+                const arr = wishesDB[group] || wishesDB.mom;
+                return arr[Math.floor(Math.random() * arr.length)];
+            }
+
+            // Обновить имя и поздравление
+            function updateGreeting(name, group) {
+                recipientSpan.innerText = name;
+                const randomWish = getRandomWish(group);
+                // красиво оформим (можно оставить как есть, добавив немного украшений)
+                wishDiv.innerHTML = `<span>🌸</span> ${randomWish} <span>🌸</span>`;
+            }
+
+            // Обработчики кликов на выбор мамы/сестры/бабушки
+            choiceBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    // убрать активный класс у всех
+                    choiceBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // получить имя и группу
+                    const targetName = this.getAttribute('data-target');
+                    const group = this.getAttribute('data-group'); // mom, sister, granny
+
+                    currentName = targetName;
+                    currentGroup = group;
+
+                    // Обновить текст на карточке
+                    recipientSpan.innerText = targetName;
+                    const freshWish = getRandomWish(group);
+                    wishDiv.innerHTML = `<span>🌸</span> ${freshWish} <span>🌸</span>`;
+                });
+            });
+
+            // Главная кнопка: запуск конфетти + новое случайное поздравление для текущей группы
+            surpriseBtn.addEventListener('click', function() {
+                // 1. Конфетти
+                startConfetti();
+
+                // 2. Обновить поздравление из текущей группы
+                const newWish = getRandomWish(currentGroup);
+                wishDiv.innerHTML = `<span>🌸</span> ${newWish} <span>🌸</span>`;
+
+                // 3. небольшой эффект: кнопка пульсирует
+                surpriseBtn.style.transform = 'scale(0.97)';
+                setTimeout(() => surpriseBtn.style.transform = '', 120);
+            });
+
+            // Приветственное сообщение для мамы при загрузке
+            // (уже есть в HTML, но продублируем через скрипт, чтоб точно соответствовало базе)
+            window.addEventListener('load', function() {
+                // мама активна по умолчанию
+                updateGreeting('Мама Анна', 'mom');
+            });
+        })();
+    </script>
+</body>
+</html>
